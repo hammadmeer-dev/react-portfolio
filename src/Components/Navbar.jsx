@@ -72,7 +72,7 @@ function Navbar({ handleNightMode, nightMode }) {
               <CiLight className="text-2xl" />
             )}
           </h1>
-          <h1 className="flex bg-black justify-center rounded-xl text-md text-white dark:bg-slate-400 font-semibold items-center px-2 py-1">
+          <h1 className="flex bg-black justify-center rounded-xl text-md text-white dark:bg-sky-600 font-semibold items-center px-2 py-1">
             <a href={resume}>Downlord CV</a>
           </h1>
         </div>
@@ -110,7 +110,7 @@ function Navbar({ handleNightMode, nightMode }) {
                   <CiLight className="text-2xl" />
                 )}
               </h2>
-              <h2 className="flex bg-black justify-center rounded-xl text-md text-white font-semibold items-center px-2 py-1">
+              <h2 className="flex bg-black justify-center dark:bg-sky-600 rounded-xl text-md text-white font-semibold items-center px-2 py-1">
                 <a href={resume}>Downlord CV</a>
               </h2>
             </div>
