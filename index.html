@@ -34,7 +34,7 @@
     />
     <meta
       property="og:image"
-      content="https://hammadmeer.netlify.app/hammad-meer.jpeg"
+      content="https://hammadmeer.netlify.app/share.png"
     />
     <meta property="og:url" content="https://hammadmeer.netlify.app/" />
     <meta property="og:type" content="website" />
@@ -48,11 +48,26 @@
     />
     <meta
       name="twitter:image"
-      content="https://hammadmeer.netlify.app/hammad-meer.jpeg"
+      content="https://hammadmeer.netlify.app/share.png"
     />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F4F5F0" />
+    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Animations switch on only when scripts run and the visitor has not asked for less motion.
+         If the main script never arrives, "ready" shows everything after four seconds. -->
+    <script>
+      (function (d) {
+        if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+          d.classList.add("motion");
+          setTimeout(function () { d.classList.add("cut-1", "cut-2", "ready"); }, 4000);
+        }
+      })(document.documentElement);
+    </script>
 
     <!-- JSON-LD Schema.org Person -->
     <script type="application/ld+json">
@@ -72,34 +87,13 @@
       ],
       "jobTitle": "MERN Stack & Full-Stack Web Developer",
       "description": "I’m Hammad Meer (hammad meer dev) — a MERN Stack & Full-Stack Web Developer passionate about building fast, secure, and scalable web applications. I specialize in React.js, Node.js, MongoDB, and Express.js, creating responsive interfaces backed by efficient, secure back-end systems.",
-      "image": "https://hammadmeer.netlify.app/hammad-meer.jpeg"
+      "image": "https://hammadmeer.netlify.app/hammad-meer.jpg"
     }
     </script>
   </head>
 
   <body>
-    <div id="root"></div>
-
-    <!-- SEO-friendly static content for About section -->
-    <section id="about" style="display:none;">
-      <h1>Hammad Meer | MERN Stack & Full-Stack Web Developer | Helping Businesses Build Fast, Secure & Scalable Web Applications | React.js, Node.js, MongoDB, Express.js</h1>
-      <p>
-        I’m <strong>Hammad Meer</strong>, also known as <strong>hammad meer dev</strong> — a MERN Stack & Full-Stack Web Developer passionate about building fast, secure, and scalable web applications.
-        I specialize in React.js, Node.js, MongoDB, and Express.js, creating responsive interfaces backed by efficient, secure back-end systems.
-      </p>
-      <p>
-        My work includes social networking platforms, e-commerce applications, and dynamic dashboards, all designed with performance, security, and clean UI/UX in mind.
-        I focus on turning complex challenges into simple, user-friendly solutions that deliver measurable results.
-      </p>
-      <p>
-        <strong>Core Skills:</strong> MERN Stack Development, React.js, Node.js, MongoDB, Express.js, Tailwind CSS, REST APIs, JavaScript (ES6+).
-      </p>
-      <p>
-        Currently seeking an Associate Developer role where I can contribute my skills, work on impactful projects, and continue growing as part of a talented engineering team. Let’s connect!
-      </p>
-    </section>
-
-    <!-- React Entry -->
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

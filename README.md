@@ -1,71 +1,23 @@
-# 🚀 React Portfolio — Hammad Meer
+# Hammad Meer's portfolio
 
-A modern, fast, and fully responsive **developer portfolio** built with **React**, **Vite**, and **Tailwind CSS**, featuring smooth animations and SEO optimization.
+An animated, single-page portfolio built with React, Vite and Tailwind CSS.
 
-🔗 **Live Demo:** https://hammadmeer.netlify.app/  
-📦 **Repository:** https://github.com/hammadmeer-dev/react-portfolio
+**Live site:** https://hammadmeer.netlify.app/
 
----
-
-## 📌 Features
-
-- ⚡ Super Fast (Powered by Vite)
-- 🎨 Modern UI with Tailwind CSS  
-- ✨ Smooth Animations  
-- 📱 Fully Responsive Design  
-- 🔍 SEO Optimized  
-- 🧩 Clean & Modular Code Structure  
-- 📬 Contact Section  
-- 🌙 Light/Dark Mode Ready (optional)
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|-----------|---------|
-| **React JS** | Frontend UI |
-| **Vite** | Build & Dev Server |
-| **Tailwind CSS** | Styling |
-| **Framer Motion / AOS** | Animations |
-| **React Icons** | Icons |
-| **SEO Meta Tags** | Search Optimization |
-
----
-
-## 📂 Project Structure
-
-react-portfolio/
-│── public/
-│── src/
-│ ├── components/
-│ ├── pages/
-│ ├── assets/
-│ ├── hooks/
-│ ├── data/
-│ ├── App.jsx
-│ └── main.jsx
-│── index.html
-│── package.json
-│── tailwind.config.js
-│── vite.config.js 
-
-
-
----
-
-## ⚙️ Installation & Setup
-
-### Clone the repository
 ```bash
-git clone https://github.com/hammadmeer-dev/react-portfolio.git
-//Navigate into the folder
-cd react-portfolio
-//Install dependencies
 npm install
-//Run development server
-npm run dev
-//Build for production
-npm run build
-//Preview production build
-npm run preview
+npm run dev      # local development
+npm run build    # finished site in dist/
+npm run lint
+```
+
+## Where things are
+
+- `src/content/site.js`: every project, job, tool, link and contact detail. Edit this to update the site.
+- `src/App.jsx`: the page, scene by scene.
+- `src/components/Director.jsx`: the one script that runs all animation. It moves the diamond between `<Dock />` marks and gives each `data-scene` its scroll progress as `--p` and `--q`, which `src/index.css` turns into motion.
+- `public/thumbs/`: project thumbnails. These are placeholder drawings, 1440 x 686 pixels. Replace the files to use your own.
+- `index.html`: page title, description and search engine details.
+- `vite.config.js`: also writes the finished page into `index.html` at build time, so search engines can read it.
+
+Visitors who ask their device for less motion get the same page without animation.
