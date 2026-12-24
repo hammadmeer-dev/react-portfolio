@@ -23,7 +23,7 @@ export const services = [
   {
     id: "apis",
     title: "APIs",
-    text: "Node.js and Express endpoints that are clear to call and quick to answer.",
+    text: "Node.js, Express and NestJS endpoints that are clear to call and quick to answer.",
   },
   { id: "data", title: "Databases", text: "MongoDB collections shaped around how the app reads and writes." },
   {
@@ -55,13 +55,13 @@ export const tools = [
   { name: "Vite", src: "/tools/vite.svg" },
   { name: "Node.js", src: "/tools/node-js.webp" },
   { name: "Express", src: "/tools/express.webp", dark: true },
+  { name: "NestJS", src: "/tools/nestjs.svg" },
   { name: "WordPress", src: "/tools/wordpress.svg" },
   { name: "MongoDB", src: "/tools/mongodb.webp" },
   { name: "MySQL", src: "/tools/mysql.webp" },
   { name: "Supabase", src: "/tools/supabase.svg" },
   { name: "Firebase", src: "/tools/firebase.webp" },
-  { name: "Git", src: "/tools/git.svg" },
-  { name: "GitHub", src: "/tools/github.svg" },
+  { name: "Git, GitHub", src: "/tools/github.svg" },
   { name: "Docker", src: "/tools/docker.svg" },
   { name: "AWS", src: "/tools/aws.svg" },
   { name: "Netlify", src: "/tools/netlify.svg" },
@@ -72,18 +72,30 @@ export const tools = [
   { name: "Cloudinary", src: "/tools/cloudinary.svg" },
 ];
 
+// Dates are year-month-day. A role without an end date shows as "Present",
+// and the site keeps its length up to date by itself.
 export const jobs = [
   {
     company: "WPBrigade",
-    role: "Software engineer",
-    when: "Oct 2025 to Apr 2026",
-    text: "Moved older WordPress plugin screens to React on LoginPress, Analytify and Simple Social Buttons, and worked on MERN apps from front end to back end.",
+    roles: [
+      { title: "Junior Software Engineer", start: "2026-01-09" },
+      { title: "Software Engineer Intern", start: "2025-10-01", end: "2026-01-09" },
+    ],
+    points: [
+      "Joined as an intern and moved into a permanent role after three months.",
+      "Develop and maintain established WordPress products, including moving older screens to React.",
+      "Contribute to new products, with NestJS and MongoDB on the back end and React on the front end.",
+      "Work with senior engineers on performance, code quality and maintainable architecture.",
+    ],
   },
   {
     company: "WSolutionz",
-    role: "WordPress designer",
-    when: "Jun 2021 to Mar 2022",
-    text: "Designed and built websites for export companies in Pakistan, working directly with each client on layout, branding, speed and search.",
+    roles: [{ title: "WordPress Designer", start: "2021-06-01", end: "2022-03-01" }],
+    points: [
+      "Designed and built responsive WordPress websites for clients, including exporters selling to international markets.",
+      "Tailored layouts, typography and branding directly with each client.",
+      "Improved search visibility, page speed and browser compatibility.",
+    ],
   },
 ];
 

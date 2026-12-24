@@ -174,11 +174,16 @@ dt { font-weight: 700; }
 /* Experience */
 .jobs { background: var(--blue); color: #fff; padding: 16vh var(--gutter) 14vh; }
 .jobs ol { margin-top: 10vh; }
-.jobs li { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 5vw; align-items: start; padding: 40px 0 72px; border-top: 3px solid; }
+.jobs ol > li { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 5vw; align-items: start; padding: 40px 0 72px; border-top: 3px solid; }
 .jobs h3 { font-size: clamp(42px, 6.4vw, 108px); white-space: nowrap; }
-.jobs .role { font-weight: 700; margin-bottom: 0.6em; }
-.jobs p { font-size: clamp(18px, 1.5vw, 23px); }
-.motion .jobs li { transform: translateY(calc((1 - clamp(0, var(--q, 0) * 2.2, 1)) * 140px)); }
+.jobs h4 { font-size: 1.2em; font-weight: 700; line-height: 1.25; }
+.jobs .roles { display: grid; gap: 18px; font-size: clamp(18px, 1.5vw, 23px); }
+.roles p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0.7em; }
+.now { padding: 0 0.5em; background: var(--lime); color: var(--ink); font-weight: 600; white-space: nowrap; }
+.points { display: grid; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #ffffff66; font-size: clamp(17px, 1.3vw, 21px); max-width: 34em; }
+.points li { position: relative; padding-left: 26px; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 10px; height: 14px; background: var(--lime); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.motion .jobs ol > li { transform: translateY(calc((1 - clamp(0, var(--q, 0) * 2.2, 1)) * 140px)); }
 
 /* Tools */
 .stack { background: var(--lime); }
@@ -270,7 +275,7 @@ footer a { margin-left: auto; white-space: nowrap; font-weight: 600; }
   .wide { display: none !important; }
   .jobs { padding: 96px var(--gutter) 72px; }
   .jobs ol { margin-top: 56px; }
-  .jobs li { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 48px; }
+  .jobs ol > li { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 48px; }
   .jobs h2 { font-size: min(12.5vw, 80px); }
   .jobs h3 { font-size: min(12vw, 76px); }
   .contact ul { gap: 0 24px; }

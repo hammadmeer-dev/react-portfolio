@@ -1,5 +1,6 @@
 import { Diamond, Dock, Mark } from "./components/Marks.jsx";
 import ServiceArt from "./components/ServiceArt.jsx";
+import { lengthSince, monthYear } from "./dates.js";
 import Typed from "./components/Typed.jsx";
 import { jobs, person, projects, services, socials, tools } from "./content/site.js";
 
@@ -119,10 +120,26 @@ export default function App() {
                   <Dock color="lime" />
                 </h3>
                 <div>
-                  <p className="role">
-                    {j.role}, {j.when}
-                  </p>
-                  <p>{j.text}</p>
+                  <ul className="roles">
+                    {j.roles.map((r) => (
+                      <li key={r.title}>
+                        <h4>{r.title}</h4>
+                        <p>
+                          {monthYear(r.start)} to {r.end ? monthYear(r.end) : "Present"}
+                          {!r.end && (
+                            <span className="now">
+                              <span data-since={r.start}>{lengthSince(r.start)}</span> and counting
+                            </span>
+                          )}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="points">
+                    {j.points.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
                 </div>
               </li>
             ))}
@@ -220,7 +237,10 @@ export default function App() {
                 </ul>
               </div>
               <footer>
-                <Mark /> <span>© 2026 Hammad Meer</span>
+                <Mark />{" "}
+                <span>
+                  © <span data-year>{new Date().getFullYear()}</span> Hammad Meer
+                </span>
                 <a href="#top">Back to top</a>
               </footer>
             </div>
