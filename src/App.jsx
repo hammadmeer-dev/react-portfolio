@@ -1,6 +1,5 @@
 import { Diamond, Dock, Mark } from "./components/Marks.jsx";
 import ServiceArt from "./components/ServiceArt.jsx";
-import Director from "./components/Director.jsx";
 import Typed from "./components/Typed.jsx";
 import { jobs, person, projects, services, socials, tools } from "./content/site.js";
 
@@ -27,7 +26,7 @@ export default function App() {
         <section className="hero" id="top" data-scene data-nav="mix">
           <div className="pin" data-hero>
             <div className="hero-text">
-              <Typed as="h1" lines={["Hi, I’m", "Hammad", "Meer"]} color="orange" />
+              <Typed as="h1" written lines={["Hi, I’m", "Hammad", "Meer"]} color="orange" />
               <p className="lead">I build web apps front to back with React, Node.js, Express and MongoDB.</p>
               <div className="actions">
                 <a className="button" href="#work">
@@ -75,7 +74,9 @@ export default function App() {
             <img
               loading="lazy"
               decoding="async"
-              src={person.photo}
+              src={`${person.photo}-1080.webp`}
+              srcSet={`${person.photo}-640.webp 640w, ${person.photo}-1080.webp 1080w`}
+              sizes="(max-width: 800px) 100vw, 42vw"
               alt="Hammad Meer in a navy jacket and pale blue shirt"
               width={1200}
               height={1200}
@@ -226,7 +227,9 @@ export default function App() {
           </div>
         </section>
       </main>
-      <Director />
+      <div className="traveller" data-traveller data-color="orange" aria-hidden="true">
+        <Diamond />
+      </div>
     </>
   );
 }

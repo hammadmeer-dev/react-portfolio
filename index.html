@@ -56,17 +56,12 @@
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F4F5F0" />
-    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/archivo-2.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Animations switch on only when scripts run and the visitor has not asked for less motion.
-         If the main script never arrives, "ready" shows everything after four seconds. -->
+    <!-- Animations switch on only when the visitor has not asked for less motion. -->
     <script>
-      (function (d) {
-        if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-          d.classList.add("motion");
-          setTimeout(function () { d.classList.add("cut-1", "cut-2", "ready"); }, 4000);
-        }
-      })(document.documentElement);
+      if ("noModule" in HTMLScriptElement.prototype && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+        document.documentElement.classList.add("motion");
     </script>
 
     <!-- JSON-LD Schema.org Person -->
@@ -94,6 +89,6 @@
 
   <body>
     <div id="root"><!--app--></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
